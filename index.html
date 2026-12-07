@@ -1,0 +1,1012 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIME CLOVER | Premium Anime Streetwear</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#0a0a0a;
+  --card:#141414;
+  --blue:#3b82f6;
+  --white:#f5f5f5;
+  --gray:#999;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Space Grotesk',sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1200px;margin:auto}
+
+/* NAVBAR */
+header{
+  height:75px;
+  background:#0a0a0aee;
+  backdrop-filter:blur(15px);
+  position:sticky;
+  top:0;
+  z-index:50;
+  border-bottom:1px solid #222;
+}
+.nav{
+  height:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{font-size:25px;font-weight:700;letter-spacing:-2px}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:30px}
+nav a{font-size:12px;color:#bbb;transition:.3s}
+nav a:hover{color:var(--blue)}
+.nav-actions{display:flex;gap:10px}
+.nav-actions button{
+  background:none;
+  color:white;
+  border:0;
+  font-size:19px;
+  position:relative;
+}
+#cart-count{
+  position:absolute;
+  top:-10px;right:-10px;
+  background:var(--blue);
+  width:17px;height:17px;
+  border-radius:50%;
+  font-size:10px;
+  display:grid;place-items:center;
+}
+.menu-btn{display:none}
+
+/* HERO */
+.hero{
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+  linear-gradient(90deg,#080808 5%,#080808d9 50%,#08080855),
+  url('https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1800&q=85')
+  center/cover;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:500px;height:500px;
+  right:5%;top:10%;
+  background:#2563eb33;
+  filter:blur(110px);
+  animation:glow 4s infinite alternate;
+}
+@keyframes glow{
+  from{transform:scale(.8);opacity:.4}
+  to{transform:scale(1.3);opacity:1}
+}
+.hero-content{position:relative;z-index:2}
+.hero small{color:var(--blue);letter-spacing:5px;font-weight:bold}
+.hero h1{
+  font-size:clamp(60px,10vw,120px);
+  line-height:.9;
+  letter-spacing:-7px;
+  margin:25px 0;
+}
+.hero h1 span{color:var(--blue)}
+.hero p{color:#bbb;margin-bottom:30px}
+.btn{
+  padding:15px 24px;
+  background:var(--blue);
+  color:white;
+  border:1px solid var(--blue);
+  display:inline-block;
+  font-weight:bold;
+  font-size:11px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 30px #3b82f655;
+}
+.btn-outline{background:transparent;margin-left:10px}
+
+/* SECTIONS */
+section{padding:85px 0}
+.section-title{margin-bottom:35px}
+.section-title small{color:var(--blue);letter-spacing:4px}
+.section-title h2{
+  font-size:clamp(30px,5vw,48px);
+  margin-top:12px;
+  letter-spacing:-2px;
+}
+
+/* FILTERS */
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:25px;
+}
+.filter{
+  padding:10px 17px;
+  background:transparent;
+  color:#aaa;
+  border:1px solid #333;
+  font-size:11px;
+  transition:.3s;
+}
+.filter.active,.filter:hover{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:white;
+}
+.shop-tools{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+#search{
+  background:#151515;
+  color:white;
+  border:1px solid #333;
+  padding:12px 15px;
+  outline:none;
+  width:230px;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px 15px;
+  margin-top:25px;
+}
+.product{
+  background:var(--card);
+  border:1px solid #222;
+  transition:.3s;
+  cursor:pointer;
+  overflow:hidden;
+}
+.product:hover{
+  transform:translateY(-7px);
+  border-color:#3b82f677;
+}
+.product-image{
+  height:300px;
+  position:relative;
+  overflow:hidden;
+  background:#202020;
+}
+.product-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+.product:hover img{transform:scale(1.08)}
+.badge{
+  position:absolute;
+  top:12px;left:12px;
+  background:var(--blue);
+  padding:6px 10px;
+  font-size:9px;
+  font-weight:bold;
+}
+.product-info{padding:15px}
+.anime{color:var(--blue);font-size:10px}
+.product h3{font-size:15px;margin:7px 0}
+.price{font-size:14px;font-weight:bold}
+.old{
+  color:#777;
+  text-decoration:line-through;
+  font-size:11px;
+  margin-left:7px;
+}
+.sizes{display:flex;gap:5px;margin-top:12px}
+.size{
+  background:transparent;
+  border:1px solid #444;
+  color:white;
+  padding:6px 9px;
+  font-size:10px;
+}
+.size.active,.size:hover{
+  background:var(--blue);
+  border-color:var(--blue);
+}
+.add{
+  width:100%;
+  margin-top:13px;
+  padding:12px;
+  background:transparent;
+  border:1px solid #555;
+  color:white;
+  font-weight:bold;
+  font-size:10px;
+  transition:.3s;
+}
+.add:hover{background:var(--blue);border-color:var(--blue)}
+.no-products{color:#aaa;padding:35px;text-align:center;grid-column:1/-1}
+
+/* FEATURES */
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.feature{
+  background:var(--card);
+  padding:30px;
+  border:1px solid #292929;
+}
+.feature .icon{font-size:30px;color:var(--blue)}
+.feature h3{margin:15px 0 10px}
+.feature p{color:var(--gray);font-size:12px;line-height:1.7}
+
+/* REVIEWS */
+.reviews{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.review{
+  background:var(--card);
+  padding:25px;
+  border:1px solid #252525;
+}
+.stars{color:#ffc857;margin-bottom:15px}
+.review p{color:#bbb;font-size:13px;line-height:1.8;margin-bottom:20px}
+.review small{color:#888}
+
+/* NEWSLETTER */
+.newsletter{
+  text-align:center;
+  background:linear-gradient(120deg,#101b32,#101010);
+}
+.newsletter h2{font-size:38px;margin:15px}
+.newsletter p{color:#aaa;margin-bottom:25px}
+.newsletter input{
+  padding:15px;
+  background:#222;
+  border:1px solid #444;
+  color:white;
+  width:min(300px,60%);
+}
+footer{
+  padding:30px 0;
+  border-top:1px solid #252525;
+  text-align:center;
+  color:#888;
+  font-size:12px;
+}
+
+/* CART */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:60;
+  display:none;
+}
+.overlay.show{display:block}
+.cart{
+  position:fixed;
+  right:-450px;
+  top:0;
+  height:100%;
+  width:min(420px,100%);
+  background:#121212;
+  z-index:70;
+  padding:25px;
+  transition:.4s;
+  display:flex;
+  flex-direction:column;
+}
+.cart.open{right:0}
+.cart-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #333;
+  padding-bottom:20px;
+}
+.close{
+  background:none;
+  color:white;
+  border:0;
+  font-size:24px;
+}
+.cart-items{overflow-y:auto;flex:1}
+.cart-item{
+  display:flex;
+  gap:13px;
+  padding:15px 0;
+  border-bottom:1px solid #333;
+}
+.cart-item img{
+  width:75px;height:90px;
+  object-fit:cover;
+}
+.cart-item h4{font-size:12px;margin-bottom:8px}
+.cart-item p{font-size:11px;color:#aaa}
+.quantity{display:flex;gap:12px;margin-top:10px;align-items:center}
+.quantity button{
+  background:#252525;
+  border:0;color:white;
+  width:25px;height:25px;
+}
+.remove{
+  background:none;
+  color:#888;
+  border:0;
+  margin-left:10px;
+  font-size:10px;
+}
+.cart-footer{
+  border-top:1px solid #333;
+  padding-top:20px;
+}
+.progress{
+  height:5px;
+  background:#333;
+  margin:12px 0;
+}
+.progress div{height:100%;background:var(--blue);width:0}
+.cart-total{
+  display:flex;
+  justify-content:space-between;
+  margin:15px 0;
+}
+.checkout{width:100%;text-align:center}
+.empty{color:#888;text-align:center;padding:50px 0}
+
+/* QUICK VIEW */
+.modal{
+  position:fixed;
+  inset:0;
+  background:#000d;
+  z-index:80;
+  display:none;
+  place-items:center;
+  padding:20px;
+}
+.modal.show{display:grid}
+.modal-content{
+  background:#171717;
+  max-width:750px;
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+}
+.modal-content img{
+  width:100%;height:100%;
+  max-height:500px;
+  object-fit:cover;
+}
+.modal-info{padding:35px}
+.modal-info h2{margin:15px 0}
+.modal-info p{color:#aaa;font-size:13px;line-height:1.7;margin-bottom:20px}
+.modal-close{
+  position:absolute;
+  right:12px;top:12px;
+  background:#222;color:white;
+  border:0;padding:8px 12px;
+}
+.modal-quantity{display:flex;gap:15px;align-items:center;margin:20px 0}
+.modal-quantity button{
+  background:#333;color:white;border:0;
+  width:30px;height:30px;
+}
+.toast{
+  position:fixed;
+  bottom:25px;left:50%;
+  transform:translateX(-50%);
+  background:white;color:black;
+  padding:14px 25px;
+  z-index:100;
+  font-size:12px;font-weight:bold;
+  opacity:0;
+  transition:.3s;
+  pointer-events:none;
+}
+.toast.show{opacity:1}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .products{grid-template-columns:repeat(2,1fr)}
+  .product-image{height:300px}
+}
+@media(max-width:600px){
+  nav{
+    display:none;
+    position:absolute;
+    top:75px;left:0;
+    width:100%;
+    background:#111;
+    padding:25px;
+    flex-direction:column;
+  }
+  nav.show{display:flex}
+  .menu-btn{display:block}
+  .hero{min-height:550px}
+  .hero h1{letter-spacing:-4px}
+  .products{gap:15px 10px}
+  .product-image{height:220px}
+  .features,.reviews{grid-template-columns:1fr}
+  .modal-content{grid-template-columns:1fr;max-height:90vh;overflow:auto}
+  .modal-content img{height:240px}
+  .modal-info{padding:20px}
+  .newsletter h2{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">ANIME <span>CLOVER/span></a>
+
+    <nav id="navigation">
+      <a href="#home">HOME</a>
+      <a href="#shop">SHOP</a>
+      <a href="#collections">COLLECTIONS</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button onclick="focusSearch()" aria-label="Search">⌕</button>
+      <button onclick="openCart()" aria-label="Cart">🛒
+        <span id="cart-count">0</span>
+      </button>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <small>THE NEW ANIME COLLECTION</small>
+    <h1>WEAR YOUR<br><span>ANIME.</span></h1>
+    <p>Premium anime hoodies — Limited Drops.</p>
+    <a href="#shop" class="btn">SHOP THE DROP ↗</a>
+    <a href="#collections" class="btn btn-outline">VIEW LOOKBOOK</a>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="container">
+    <div class="section-title">
+      <small>FRESH FROM THE DROP</small>
+      <h2>SHOP THE WHOLE LOOK.</h2>
+    </div>
+
+    <div class="shop-tools">
+      <div class="filters">
+        <button class="filter active" onclick="filterProducts('All',this)">ALL</button>
+        <button class="filter" onclick="filterProducts('Dragon Ball',this)">DRAGON BALL</button>
+        <button class="filter" onclick="filterProducts('Naruto',this)">NARUTO</button>
+        <button class="filter" onclick="filterProducts('One Piece',this)">ONE PIECE</button>
+        <button class="filter" onclick="filterProducts('Jujutsu Kaisen',this)">JUJUTSU KAISEN</button>
+      </div>
+      <input id="search" type="search" placeholder="Search hoodies..." oninput="renderProducts()">
+    </div>
+
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="about">
+  <div class="container">
+    <div class="section-title">
+      <small>WHY ANIME DRIP?</small>
+      <h2>MORE THAN JUST A HOODIE.</h2>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="icon">✦</div>
+        <h3>Free Delivery</h3>
+        <p>Free delivery in Morocco on orders over 600 MAD.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">↗</div>
+        <h3>Cash on Delivery</h3>
+        <p>Order online and pay when your package arrives.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">◈</div>
+        <h3>Premium 320GSM Cotton</h3>
+        <p>Heavyweight cotton, premium comfort and streetwear style.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS / REVIEWS -->
+<section id="collections">
+  <div class="container">
+    <div class="section-title">
+      <small>OUR COMMUNITY</small>
+      <h2>THE WORD ON THE STREET.</h2>
+    </div>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Amazing quality! The hoodie looks even better in real life. Definitely ordering again."</p>
+        <b>Yassine B.</b><br><small>Casablanca · Customer</small>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"The fit is perfect and the fabric is really comfortable. Love the anime design!"</p>
+        <b>Salma A.</b><br><small>Rabat · Customer</small>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Finally, anime streetwear that looks premium. Great experience!"</p>
+        <b>Amine K.</b><br><small>Marrakech · Customer</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="container">
+    <small>DON'T MISS THE NEXT DROP</small>
+    <h2>GET ON THE LIST.</h2>
+    <p>Exclusive drops. Special offers. First access.</p>
+    <form onsubmit="subscribe(event)">
+      <input type="email" placeholder="Your email address" required>
+      <button class="btn">JOIN THE CLUB ↗</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <a class="logo" href="#home">ANIME <span>DRIP</span></a>
+    <p style="margin-top:12px">© 2026 ANIME CLOVER. ALL RIGHTS RESERVED.</p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart" id="cart">
+  <div class="cart-header">
+    <h2>YOUR BAG (<span id="bag-count">0</span>)</h2>
+    <button class="close" onclick="closeCart()">×</button>
+  </div>
+
+  <div class="cart-items" id="cart-items"></div>
+
+  <div class="cart-footer">
+    <small id="shipping-message">Add products to your bag.</small>
+    <div class="progress"><div id="progress-bar"></div></div>
+    <div class="cart-total">
+      <b>SUBTOTAL</b>
+      <b id="total">0 MAD</b>
+    </div>
+    <a href="#" class="btn checkout" onclick="checkout(event)">CHECKOUT ↗</a>
+  </div>
+</aside>
+
+<!-- QUICK VIEW -->
+<div class="modal" id="modal">
+  <div class="modal-content" id="modal-content"></div>
+</div>
+
+<div class="toast" id="toast">✓ ADDED TO BAG</div>
+
+<script>
+// ========================================
+// PRODUCT DATABASE
+// Replace image URLs with your own photos.
+// ========================================
+
+const productsData = [
+ {
+  id:1,
+  name:"Gohan Super Saiyan 2 Hoodie",
+  anime:"Dragon Ball",
+  price:399,
+  old:499,
+  badge:"HOT",
+  image:"https://goku.co.in/cdn/shop/files/TEES381_GokuUltra.jpg?v=1795718715&width=640"
+ },
+ {
+  id:2,
+  name:"asta Hoodie",
+  anime:"black clover",
+  price:349,
+  old:429,
+  badge:"NEW",
+  image:"https://exil.ma/cdn/shop/files/ASTAHOODIE.png?v=1708012339&width=1445"
+ },
+ {
+  id:3,
+  name:"Luffy Gear 5 Hoodie",
+  anime:"One Piece",
+  price:379,
+  old:459,
+  badge:"HOT",
+  image:"https://onepieceapparel.com/wp-content/uploads/2023/12/2023New-Gear-Fifth-Luffy-Printed-Anime-Hoodies-Sun-God-Graphic-90s-Pullover-Casual-Streetwear-Unisex-Autumn.jpg_640x640-2-600x600.webp"
+ },
+ {
+  id:4,
+  name:"Gojo Satoru Hoodie",
+  anime:"Jujutsu Kaisen",
+  price:359,
+  old:449,
+  badge:"NEW",
+  image:"https://ma.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/03/241476/1.jpg?4920"
+ },
+ {
+  id:5,
+  name:"Itachi Uchiha Hoodie",
+  anime:"Naruto",
+  price:349,
+  old:429,
+  badge:"HOT",
+  image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVhcSFZX41k7lRcQZ3Fx6OeApRa1fZNSVdnUAWa_S7ZA&s=10"
+ },
+ {
+  id:6,
+  name:"Zoro Three Swords Hoodie",
+  anime:"One Piece",
+  price:369,
+  old:449,
+  badge:"NEW",
+  image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTOxw-OFwbBuUwuvA7zoUAFsp2wyCaX1dCLxiHcWv2LZr5jlslq5Lei7M&s=10"
+ },
+ {
+  id:7,
+  name:"Sukuna King of Curses Hoodie",
+  anime:"Jujutsu Kaisen",
+  price:389,
+  old:479,
+  badge:"HOT",
+  image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9pWUp6r_I0zJUzuTHhaD2-4T9ZWMB7lk7SGfc6TU_ForySuPdhIf4Ga0&s=10"
+ },
+ {
+  id:8,
+  name:"escanour Hoodie",
+  anime:"nanatsu no taizai",
+  price:349,
+  old:429,
+  badge:"NEW",
+  image:"https://m.media-amazon.com/images/I/81C6cHCFcdL._AC_UY1000_.jpg"
+ }
+];
+
+const sizes=["S","M","L","XL","XXL"];
+let selectedFilter="All";
+let selectedSizes={};
+let cart=JSON.parse(localStorage.getItem("animeDripCart")||"[]");
+let quickProduct=null;
+let quickSize="M";
+let quickQty=1;
+
+// ========================================
+// DISPLAY PRODUCTS
+// ========================================
+
+function renderProducts(){
+ const container=document.getElementById("products");
+ const search=document.getElementById("search").value.toLowerCase();
+
+ const filtered=productsData.filter(p=>{
+   const category=selectedFilter==="All"||p.anime===selectedFilter;
+   const match=p.name.toLowerCase().includes(search)||
+               p.anime.toLowerCase().includes(search);
+   return category&&match;
+ });
+
+ if(!filtered.length){
+   container.innerHTML='<div class="no-products">No products found.</div>';
+   return;
+ }
+
+ container.innerHTML=filtered.map(p=>{
+   const size=selectedSizes[p.id]||"M";
+
+   return `
+    <article class="product" onclick="openQuickView(${p.id})">
+      <div class="product-image">
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+        <span class="badge">${p.badge}</span>
+      </div>
+
+      <div class="product-info">
+        <small class="anime">${p.anime}</small>
+        <h3>${p.name}</h3>
+
+        <div class="price">
+          ${p.price} MAD
+          <span class="old">${p.old} MAD</span>
+        </div>
+
+        <div class="sizes" onclick="event.stopPropagation()">
+          ${sizes.map(s=>`
+            <button class="size ${size===s?'active':''}"
+            onclick="selectSize(${p.id},'${s}')">${s}</button>
+          `).join("")}
+        </div>
+
+        <button class="add"
+        onclick="event.stopPropagation();addToCart(${p.id},'${size}')">
+          ADD TO BAG +
+        </button>
+      </div>
+    </article>
+   `;
+ }).join("");
+}
+
+function selectSize(id,size){
+ selectedSizes[id]=size;
+ renderProducts();
+}
+
+function filterProducts(filter,button){
+ selectedFilter=filter;
+
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+
+ renderProducts();
+}
+
+// ========================================
+// CART FUNCTIONS
+// ========================================
+
+function saveCart(){
+ localStorage.setItem("animeDripCart",JSON.stringify(cart));
+ updateCart();
+}
+
+function addToCart(id,size,quantity=1){
+ const product=productsData.find(p=>p.id===id);
+ const existing=cart.find(item=>item.id===id&&item.size===size);
+
+ if(existing){
+   existing.quantity+=quantity;
+ }else{
+   cart.push({
+     id:product.id,
+     name:product.name,
+     price:product.price,
+     image:product.image,
+     size:size,
+     quantity:quantity
+   });
+ }
+
+ saveCart();
+ showToast("✓ ADDED TO BAG");
+}
+
+function updateCart(){
+ const container=document.getElementById("cart-items");
+ const count=cart.reduce((sum,item)=>sum+item.quantity,0);
+ const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+
+ document.getElementById("cart-count").textContent=count;
+ document.getElementById("bag-count").textContent=count;
+ document.getElementById("total").textContent=total+" MAD";
+
+ if(cart.length===0){
+   container.innerHTML='<div class="empty">Your bag is empty.<br>Discover your next favorite hoodie.</div>';
+ }else{
+   container.innerHTML=cart.map(item=>`
+     <div class="cart-item">
+       <img src="${item.image}" alt="${item.name}">
+       <div style="flex:1">
+         <h4>${item.name}</h4>
+         <p>Size: ${item.size}</p>
+         <p>${item.price} MAD</p>
+
+         <div class="quantity">
+           <button onclick="changeQuantity(${item.id},'${item.size}',-1)">−</button>
+           <span>${item.quantity}</span>
+           <button onclick="changeQuantity(${item.id},'${item.size}',1)">+</button>
+           <button class="remove" onclick="removeItem(${item.id},'${item.size}')">REMOVE</button>
+         </div>
+       </div>
+     </div>
+   `).join("");
+ }
+
+ const progress=Math.min(total/600*100,100);
+ document.getElementById("progress-bar").style.width=progress+"%";
+
+ const remaining=Math.max(600-total,0);
+ document.getElementById("shipping-message").textContent=
+   remaining===0
+   ?"🎉 YOU UNLOCKED FREE SHIPPING!"
+   :"Add "+remaining+" MAD for free shipping.";
+}
+
+function changeQuantity(id,size,amount){
+ const item=cart.find(i=>i.id===id&&i.size===size);
+ if(!item)return;
+
+ item.quantity+=amount;
+ if(item.quantity<=0){
+   cart=cart.filter(i=>!(i.id===id&&i.size===size));
+ }
+ saveCart();
+}
+
+function removeItem(id,size){
+ cart=cart.filter(i=>!(i.id===id&&i.size===size));
+ saveCart();
+}
+
+function openCart(){
+ document.getElementById("cart").classList.add("open");
+ document.getElementById("overlay").classList.add("show");
+ document.body.style.overflow="hidden";
+}
+
+function closeCart(){
+ document.getElementById("cart").classList.remove("open");
+ document.getElementById("overlay").classList.remove("show");
+ document.body.style.overflow="";
+}
+
+function checkout(event){
+ event.preventDefault();
+
+ if(cart.length===0){
+   showToast("YOUR BAG IS EMPTY");
+   return;
+ }
+
+ let message="Hello ANIME DRIP! I want to order:%0A%0A";
+
+ cart.forEach(item=>{
+   message+=encodeURIComponent(
+     item.name+" | Size: "+item.size+
+     " | Quantity: "+item.quantity+
+     " | "+(item.price*item.quantity)+" MAD"
+   )+"%0A";
+ });
+
+ const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+ message+="%0ATotal: "+total+" MAD";
+ message+="%0A%0APlease confirm my order.";
+
+ // Replace with your store WhatsApp number.
+ const whatsappNumber="212600000000";
+ window.open("https://wa.me/"+whatsappNumber+"?text="+message,"_blank");
+}
+
+// ========================================
+// QUICK VIEW MODAL
+// ========================================
+
+function openQuickView(id){
+ quickProduct=productsData.find(p=>p.id===id);
+ quickSize="M";
+ quickQty=1;
+ renderQuickView();
+ document.getElementById("modal").classList.add("show");
+}
+
+function renderQuickView(){
+ const p=quickProduct;
+
+ document.getElementById("modal-content").innerHTML=`
+   <button class="modal-close" onclick="closeQuickView()">✕</button>
+
+   <img src="${p.image}" alt="${p.name}">
+
+   <div class="modal-info">
+     <small class="anime">${p.anime}</small>
+     <h2>${p.name}</h2>
+     <div class="price">${p.price} MAD</div>
+     <p>
+       Represent your favorite anime with our premium streetwear hoodie.
+       Designed for comfort, everyday style and anime fans.
+       Premium heavyweight-inspired streetwear look.
+     </p>
+
+     <b style="font-size:12px">SELECT SIZE</b>
+
+     <div class="sizes" style="margin-top:12px">
+       ${sizes.map(s=>`
+         <button class="size ${quickSize===s?'active':''}"
+         onclick="quickSize='${s}';renderQuickView()">${s}</button>
+       `).join("")}
+     </div>
+
+     <div class="modal-quantity">
+       <button onclick="quickQty=Math.max(1,quickQty-1);renderQuickView()">−</button>
+       <span>${quickQty}</span>
+       <button onclick="quickQty++;renderQuickView()">+</button>
+     </div>
+
+     <button class="btn" style="width:100%"
+       onclick="addToCart(${p.id},quickSize,quickQty);closeQuickView()">
+       ADD TO BAG — ${p.price*quickQty} MAD
+     </button>
+   </div>
+ `;
+}
+
+function closeQuickView(){
+ document.getElementById("modal").classList.remove("show");
+}
+
+document.getElementById("modal").addEventListener("click",function(e){
+ if(e.target===this)closeQuickView();
+});
+
+// ========================================
+// OTHER FUNCTIONS
+// ========================================
+
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2000);
+}
+
+function focusSearch(){
+ document.getElementById("shop").scrollIntoView();
+ document.getElementById("search").focus();
+}
+
+function toggleMenu(){
+ document.getElementById("navigation").classList.toggle("show");
+}
+
+function subscribe(event){
+ event.preventDefault();
+ showToast("THANK YOU FOR JOINING ANIME DRIP!");
+ event.target.reset();
+}
+
+document.querySelectorAll("#navigation a").forEach(link=>{
+ link.addEventListener("click",()=>{
+   document.getElementById("navigation").classList.remove("show");
+ });
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+   closeCart();
+   closeQuickView();
+ }
+});
+
+// INITIALIZE STORE
+renderProducts();
+updateCart();
+
+</script>
+</body>
+</html>
